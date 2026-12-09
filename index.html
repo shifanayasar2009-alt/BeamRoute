@@ -2,78 +2,219 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0f14" />
-    <meta name="description" content="BeamRoute extends your connection to more of your space." />
-    <title>BeamRoute - Extend your connection</title>
+    <meta
+      name="description"
+      content="BeamRoute is a public setup companion for system-managed Wi-Fi hotspot sharing. It does not turn a browser into a Wi-Fi extender."
+    />
+    <title>BeamRoute | Wi-Fi setup companion</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="BeamRoute home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>BeamRoute</span>
-      </div>
-
-      <nav class="nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="overview">
-          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
-          <span>Overview</span>
-        </button>
-        <button class="nav-item" data-view="devices">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4V5Zm7 14h2v2h-2v-2Zm-4 0h10v2H7v-2Z"/></svg>
-          <span>Devices</span>
-          <span class="nav-count" id="deviceCount">8</span>
-        </button>
-        <button class="nav-item" data-view="coverage">
-          <svg viewBox="0 0 24 24"><path d="M12 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-7-7 2-2c3-3 7-3 10 0l2 2 2-2-2-2a10 10 0 0 0-14 0l-2 2 2 2Zm4-4 2-2c1-1 2-1 3 0l2 2-2 2-1.5-1.5L13 12l-2-2Z"/></svg>
-          <span>Coverage</span>
-        </button>
-        <button class="nav-item" data-view="setup">
-          <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 0-2 2v1.1a7 7 0 0 0-2.1 1.2L6 5.5 4 9l1.7 1.3a7 7 0 0 0 0 2.4L4 14l2 3.5 1.9-.8A7 7 0 0 0 10 18v2h4v-2a7 7 0 0 0 2.1-1.3l1.9.8 2-3.5-1.7-1.3a7 7 0 0 0 0-2.4L20 9l-2-3.5-1.9.8A7 7 0 0 0 14 5V4a2 2 0 0 0-2-2Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-          <span>Setup</span>
-        </button>
-        <button class="nav-item" data-view="permissions">
-          <svg viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V6l-9-4Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm5 10H7v-1c0-2 3.3-3 5-3s5 1 5 3v1Z"/></svg>
-          <span>Permissions</span>
-        </button>
-        <button class="nav-item" data-view="settings">
-          <svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 .1-1 7.8 7.8 0 0 0-.1-1l2.1-1.6-2-3.4-2.5 1a8 8 0 0 0-1.7-1L15 3h-6l-.4 3a8 8 0 0 0-1.7 1l-2.5-1-2 3.4L4.5 11a7.8 7.8 0 0 0-.1 1 7.8 7.8 0 0 0 .1 1l-2.1 1.6 2 3.4 2.5-1a8 8 0 0 0 1.7 1l.4 3h6l.4-3a8 8 0 0 0 1.7-1l2.5 1 2-3.4-2.1-1.6ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7Z"/></svg>
-          <span>Settings</span>
-        </button>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#setup">Setup guide</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <a class="header-link" href="#native-app">Native companion</a>
+    </header>
 
-      <div class="sidebar-footer">
-        <div class="status-dot"></div>
-        <div>
-          <strong id="sidebarStatus">Extender ready</strong>
-          <span id="sidebarStatusDetail">This device · 7 connected</span>
+    <main id="home">
+      <section class="hero page-width">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse"></span> PUBLIC SETUP COMPANION</span>
+          <h1>Better coverage starts with the right setup.</h1>
+          <p>
+            BeamRoute helps you understand and configure hotspot sharing that
+            your own device supports. Choose your platform for practical steps
+            and honest compatibility notes.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#setup">Find my setup steps <span aria-hidden="true">&rarr;</span></a>
+            <span class="hero-note">No account. No network data collected.</span>
+          </div>
         </div>
-      </div>
-    </aside>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="signal-node source-node"><span class="node-icon">&#9673;</span><small>Internet</small></div>
+          <div class="signal-node beam-node"><span class="node-brand">BR</span><small>BeamRoute</small></div>
+          <div class="signal-node client-node"><span class="node-icon">&#8942;</span><small>Your devices</small></div>
+          <span class="graphic-label">SYSTEM-MANAGED SHARING</span>
+        </div>
+      </section>
 
-    <main class="main">
-      <header class="topbar">
-        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">
-          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
-        </button>
-        <div>
-          <p class="eyebrow" id="eyebrow">Network overview</p>
-          <h1 id="pageTitle">Good morning</h1>
-        </div>
-        <div class="topbar-actions">
-          <button class="icon-button" id="refreshButton" aria-label="Refresh network">
-            <svg viewBox="0 0 24 24"><path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.3L13 11h7V4l-2.3 2.3Z"/></svg>
-          </button>
-          <button class="avatar" aria-label="Account">JD</button>
-        </div>
-      </header>
+      <section class="reality-strip page-width" aria-label="Important limitation">
+        <span class="reality-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>A browser cannot broadcast Wi-Fi.</strong>
+          This site is a setup guide, not a working extender. It cannot start a
+          hotspot, relay internet traffic, inspect connected devices, or enforce
+          a client limit.
+        </p>
+      </section>
 
-      <div class="content" id="content"></div>
+      <section class="section page-width" id="setup">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR DEVICE, YOUR SETTINGS</span>
+            <h2>Get the right setup steps</h2>
+          </div>
+          <label class="platform-picker">
+            <span>Choose your platform</span>
+            <select id="platformSelect" aria-label="Choose your platform">
+              <option value="android">Android</option>
+              <option value="ios">iPhone or iPad (iOS)</option>
+              <option value="windows">Windows</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="guide-layout">
+          <article class="guide-card" aria-live="polite">
+            <div class="guide-card-heading">
+              <span class="step-badge" id="platformBadge">ANDROID</span>
+              <span class="system-status">System controls required</span>
+            </div>
+            <h3 id="guideTitle">Check hotspot support first</h3>
+            <p id="guideIntro">
+              Android can share through system tethering, but not every phone
+              can use Wi-Fi as its internet source while its Wi-Fi hotspot is active.
+            </p>
+            <ol class="guide-steps" id="guideSteps">
+              <li>Confirm this phone has working internet and check your carrier plan.</li>
+              <li>Open your Android network settings and find Hotspot &amp; tethering.</li>
+              <li>Turn on the hotspot in Settings and test internet access on another device.</li>
+            </ol>
+            <p class="guide-footnote" id="guideFootnote">
+              BeamRoute can explain settings, but it does not start tethering or enforce a client limit.
+            </p>
+          </article>
+
+          <aside class="profile-card">
+            <span class="profile-icon" aria-hidden="true">&#9881;</span>
+            <h3>What BeamRoute can prepare</h3>
+            <ul>
+              <li>Understand your upstream internet connection</li>
+              <li>Choose an extended network name and device limit</li>
+              <li>Open system settings and explain what to check</li>
+            </ul>
+            <p class="muted">
+              A setup preference is not applied unless your operating system
+              explicitly supports it.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="compatibility">
+        <div class="page-width">
+          <div class="section-heading section-heading-stacked">
+            <span class="eyebrow">REAL-WORLD LIMITS</span>
+            <h2>Compatibility depends on the device</h2>
+            <p>
+              Receiving Wi-Fi and rebroadcasting it at the same time is not
+              guaranteed. Carriers, operating systems, adapters, and power
+              policies all matter.
+            </p>
+          </div>
+          <div class="compat-grid">
+            <article class="compat-card">
+              <span class="compat-platform">ANDROID</span>
+              <h3>Android phones</h3>
+              <p>
+                Android can share a connection through system tethering, but
+                app access and Wi-Fi-to-hotspot concurrency vary by model and
+                carrier. The BeamRoute companion does not control tethering.
+              </p>
+            </article>
+            <article class="compat-card">
+              <span class="compat-platform">IOS</span>
+              <h3>iPhone and iPad</h3>
+              <p>
+                Personal Hotspot is managed by iOS. Third-party apps do not get
+                a general API to create a Wi-Fi repeater or keep Personal
+                Hotspot running continuously.
+              </p>
+            </article>
+            <article class="compat-card">
+              <span class="compat-platform">WINDOWS</span>
+              <h3>Windows PCs</h3>
+              <p>
+                Windows Mobile hotspot depends on adapter support. Direct
+                tethering APIs require a packaged app capability; this
+                companion opens system settings instead.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section page-width" id="native-app">
+        <div class="native-callout">
+          <div>
+            <span class="eyebrow">INSTALLED COMPANION</span>
+            <h2>Native app status</h2>
+            <p>
+              The native BeamRoute companion is in development. It can read
+              Android network status when available and hand off to system
+              settings. It does not start or monitor a repeater, keep a hotspot
+              alive, or enforce the requested device limit.
+            </p>
+          </div>
+          <div class="release-state">
+            <span class="release-dot"></span>
+            <span>No production download yet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section page-width faq-section" id="faq">
+        <div class="section-heading section-heading-stacked">
+          <span class="eyebrow">STRAIGHT ANSWERS</span>
+          <h2>Frequently asked</h2>
+        </div>
+        <details>
+          <summary>Can I use this web page as my Wi-Fi extender?</summary>
+          <p>
+            No. Browsers cannot control Wi-Fi radios, create hotspots, or
+            forward internet traffic. Use a supported system hotspot, router,
+            or dedicated extender.
+          </p>
+        </details>
+        <details>
+          <summary>Will BeamRoute cap the number of connected devices?</summary>
+          <p>
+            Not in this release. The native app's device limit is only a
+            preference; the operating system and hotspot hardware determine
+            the actual client limit.
+          </p>
+        </details>
+        <details>
+          <summary>Does this website read my Wi-Fi name or password?</summary>
+          <p>
+            No. This site does not access Wi-Fi details, ask for a password, or
+            send network data to a server.
+          </p>
+        </details>
+      </section>
     </main>
 
-    <div class="toast" id="toast" role="status"></div>
+    <footer class="site-footer page-width">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>BeamRoute</span>
+      </a>
+      <span>Setup guidance only. Your device and operating system control hotspot sharing.</span>
+      <a href="#home">Back to top &uarr;</a>
+    </footer>
     <script src="app.js"></script>
   </body>
 </html>

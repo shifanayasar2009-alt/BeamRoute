@@ -1,0 +1,87 @@
+name: Native app validation
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "native/**"
+      - ".github/workflows/native-validation.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flutter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.2"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: native
+      - run: dart format --output=none --set-exit-if-changed lib test
+        working-directory: native
+      - run: flutter analyze --fatal-infos
+        working-directory: native
+      - run: flutter test
+        working-directory: native
+
+  android-debug-test:
+    needs: flutter-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.2"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: native
+      - run: flutter build apk --debug
+        working-directory: native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beamroute-android-debug-test-only
+          path: native/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-desktop-build:
+    needs: flutter-tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.2"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: native
+      - run: flutter build windows --release
+        working-directory: native
+
+  ios-simulator-build:
+    needs: flutter-tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.2"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: native
+      - run: flutter build ios --simulator --no-codesign
+        working-directory: native
