@@ -38,6 +38,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('deviceLimitSlider')),
       300,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
 
