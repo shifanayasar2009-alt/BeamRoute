@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:beamroute/main.dart';
 import 'package:beamroute/platform_bridge.dart';
@@ -30,12 +31,18 @@ void main() {
 
     expect(find.text('Hotspot status is not confirmed'), findsOneWidget);
     expect(find.text('Wi-Fi · Test network'), findsNWidgets(2));
-    expect(find.text('Requested maximum'), findsOneWidget);
-    expect(find.text('5 devices'), findsOneWidget);
     expect(
       find.textContaining('does not start or monitor a repeater session.'),
       findsOneWidget,
     );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('deviceLimitSlider')),
+      300,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Requested maximum'), findsOneWidget);
+    expect(find.text('5 devices'), findsOneWidget);
   });
 
   testWidgets(
