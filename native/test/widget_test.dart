@@ -26,27 +26,22 @@ void main() {
   testWidgets('shows real-source state and editable hotspot profile', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const BeamRouteApp(bridge: _FakePlatformBridge()));
     await tester.pumpAndSettle();
 
     expect(find.text('Hotspot status is not confirmed'), findsOneWidget);
     expect(find.text('Wi-Fi · Test network'), findsNWidgets(2));
+    expect(find.text('Requested maximum'), findsOneWidget);
+    expect(find.text('5 devices'), findsOneWidget);
     expect(
       find.textContaining('does not start or monitor a repeater session.'),
       findsOneWidget,
     );
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('deviceLimitSlider')),
-      300,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Requested maximum'), findsOneWidget);
-    expect(find.text('5 devices'), findsOneWidget);
   });
 
   testWidgets(
